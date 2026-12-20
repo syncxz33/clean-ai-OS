@@ -1,0 +1,134 @@
+/* Terminal app: tiled glass panes of live AI sessions over the blurred wallpaper. Base looks come from os.css
+   (.toolbar .seg .btn .avatar .dot .section kbd); this file only does layout and the pane chrome. */
+/* The talk pill is hidden on this app, so drop the 96px bottom padding .app reserves for it. */
+.app.app-terminal{height:100%;min-height:0;padding-bottom:24px;overflow:hidden}
+.tm{position:relative;display:flex;flex-direction:column;gap:var(--s2);height:100%;min-height:0;box-sizing:border-box;padding:2px}
+.tm .b-claude{--c:var(--claude)}.tm .b-codex{--c:var(--codex)}.tm .b-agy{--c:var(--agy)}.tm .b-shell{--c:#aab1c2}
+
+/* Small avatar for pane heads, chips and menus (the shared .avatar.sm is 22px) */
+.tm .avatar.tm-av{width:20px;height:20px;border-radius:6px;font-size:10px}
+.tm .avatar.tm-av svg{width:62%;height:62%}
+.tm-av-new{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1px dashed var(--stroke-strong);color:var(--muted)}
+.tm-av-new svg{width:12px;height:12px}
+
+/* Toolbar */
+.tm-bar{flex:none;position:relative;z-index:5}
+.tm-presets button{display:grid;place-items:center;width:32px;padding:0}
+.tm-chips{flex:1;min-width:0;display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none}
+.tm-chips::-webkit-scrollbar{display:none}
+.tm-chip{position:relative;flex:none;display:flex;align-items:center;gap:7px;height:30px;max-width:200px;padding:0 10px 0 5px;border-radius:var(--radius-sm);border:1px solid transparent;background:none;color:var(--muted);font:500 12px var(--font);cursor:pointer;transition:background var(--fast),color var(--fast)}
+.tm-chip:hover{background:var(--glass-hover);color:var(--text)}
+.tm-chip.on{color:var(--text)}
+.tm-chip.focus{background:var(--glass-press);border-color:var(--stroke-soft);box-shadow:var(--highlight)}
+.tm-chip.focus::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--c)}
+.tm-chip.parked{opacity:.62;border:1px dashed var(--stroke-soft)}
+.tm-chip.dead .tm-chip-label{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+.tm-chip-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-count{flex:none;font-size:var(--fs-small);color:var(--faint);white-space:nowrap;padding-right:var(--s1)}
+
+/* New-pane menu: a popover under the toolbar's first button */
+.tm-menu{position:absolute;top:54px;left:2px;z-index:20;width:260px;padding:6px;border-radius:var(--radius);background:var(--glass-strong);border:1px solid var(--stroke);backdrop-filter:blur(30px) saturate(150%);box-shadow:var(--elev-3),var(--highlight)}
+.tm-menu[hidden]{display:none}
+.tm-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:var(--radius-sm);background:none;color:var(--text);text-align:left;cursor:pointer}
+.tm-menu button:hover{background:var(--glass-hover)}
+.tm-menu .avatar.tm-av{width:28px;height:28px;border-radius:8px}
+.tm-menu b{display:block;font-size:var(--fs-body);font-weight:600}
+.tm-menu small{display:block;font-size:11.5px;color:var(--muted)}
+.tm-menu-ws{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;margin-bottom:4px;border-bottom:1px solid var(--stroke-soft);font-size:var(--fs-micro);font-weight:650;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.tm .tm-ws{flex:1;min-width:0;height:28px;font-size:12px}
+
+/* Tiles: panes are absolutely placed from the split tree; the -3px inset cancels the outer half-gap. */
+.tm-stage{position:relative;flex:1;min-height:0}
+.tm-stage[hidden]{display:none}
+.tm-tiles{position:absolute;inset:-3px}
+/* Darker than --glass on purpose: terminal text needs the contrast. Same blur recipe as the shared surfaces. */
+.tm-pane{position:absolute;display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:var(--radius);background:rgba(10,12,18,min(.94,calc(var(--glass-a) + .12)));border:1px solid var(--stroke-soft);backdrop-filter:blur(max(var(--blur),8px)) saturate(.96) brightness(.73);box-shadow:var(--elev-1),var(--highlight);overflow:hidden;container-type:size;transition:border-color var(--fast),box-shadow var(--fast)}
+.tm-pane[hidden]{display:none}
+.tm-pane.focused{border-color:var(--accent-line);box-shadow:var(--elev-2),var(--highlight),0 0 0 1px var(--accent-soft)}
+.tm-pickpane{border-style:dashed;border-color:var(--stroke);background:rgba(10,12,18,calc(var(--glass-a) * .6))}
+
+.tm-head{display:flex;align-items:center;gap:var(--s2);height:34px;padding:0 4px 0 8px;flex:none;font-size:12px;border-bottom:1px solid var(--stroke-soft);background:rgba(255,255,255,.025);color:var(--muted);white-space:nowrap}
+.tm-termpane .tm-head{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,transparent),rgba(255,255,255,.02) 45%)}
+.tm-name{color:var(--text);font-weight:600;min-width:0;max-width:180px;overflow:hidden;text-overflow:ellipsis;flex:none}
+.tm-path{flex:none;max-width:220px;font:11px var(--mono);overflow:hidden;text-overflow:ellipsis;padding:2px 7px;border-radius:var(--radius-xs);background:var(--glass-soft);color:var(--muted)}
+.tm-ptitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--faint)}
+.tm-grow{flex:1}
+.tm-head .tm-dot{margin-left:auto} /* keeps the actions right-aligned when the title is hidden in a narrow pane */
+.tm-acts{display:flex;align-items:center;gap:1px;flex:none;opacity:.62;transition:opacity var(--fast)}
+.tm-pane:hover .tm-acts,.tm-pane.focused .tm-acts,.tm-pickpane .tm-acts{opacity:1}
+.tm-acts .btn.icon.sm{width:26px;color:var(--muted)}
+.tm-acts .btn.icon.sm:hover{color:var(--text)}
+.tm-acts .tm-send{margin-right:var(--s1)}
+.tm-acts [data-act="close"]:hover{color:var(--err)}
+.tm-acts .btn[data-act="close"].armed{width:auto;padding:0 8px;gap:4px;color:#ffc2c8;background:rgba(255,125,136,.2);border-color:rgba(255,125,136,.4)}
+.tm-acts .btn[data-act="close"].armed::after{content:"End?";font:600 11.5px var(--font)}
+@container (max-width:560px){.tm-ptitle{display:none}.tm-name{max-width:120px}}
+@container (max-width:420px){.tm-path,.tm-send span{display:none}.tm-acts .tm-send{width:26px;padding:0;margin-right:0}}
+.tm-host{flex:1;min-height:0;padding:6px 4px 4px 10px}
+
+/* Dividers: wide invisible hit area, a thin accent line on hover or while dragging */
+.tm-div{position:absolute;z-index:3;display:grid;place-items:center}
+.tm-div-row{cursor:col-resize}.tm-div-col{cursor:row-resize}
+.tm-div::after{content:"";border-radius:2px;background:var(--accent);opacity:0;transition:opacity var(--fast)}
+.tm-div-row::after{width:2px;height:min(64px,40%)}.tm-div-col::after{height:2px;width:min(80px,40%)}
+.tm-div:hover::after,.tm-resizing .tm-div::after{opacity:.75}
+.tm-resizing{user-select:none}
+.tm-resizing .tm-pane{pointer-events:none}
+.tm-rs-row,.tm-rs-row *{cursor:col-resize!important}.tm-rs-col,.tm-rs-col *{cursor:row-resize!important}
+
+/* xterm on glass */
+.synx-term .xterm,.synx-term .xterm-viewport,.synx-term .xterm-screen{background:transparent!important}
+.synx-term .xterm{height:100%;--vscode-scrollbar-shadow:transparent}
+.synx-term .xterm-viewport{scrollbar-width:none}
+.synx-term .xterm-scrollable-element>.scrollbar>.slider{border-radius:6px}
+
+/* Tool tiles: empty state and empty slot */
+.tm-big button,.tm-pick-row button{display:flex;flex-direction:column;align-items:center;gap:var(--s2);min-width:0;padding:var(--s4) 10px 14px;border-radius:var(--radius-sm);border:1px solid var(--stroke-soft);background:var(--glass-soft);box-shadow:var(--highlight);color:var(--text);font-family:var(--font);cursor:pointer;transition:transform var(--med) var(--ease),background var(--fast),border-color var(--fast),box-shadow var(--med)}
+.tm-big button:hover,.tm-pick-row button:hover,.tm-pick-row button:focus-visible{transform:translateY(-2px);background:var(--glass-hover);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:var(--elev-3),var(--highlight)}
+.tm-big button:active,.tm-pick-row button:active{transform:scale(.97)}
+.tm-big b,.tm-pick-row b{font-size:var(--fs-h3);font-weight:600;white-space:nowrap}
+.tm-big small,.tm-pick-row small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.tm-big .avatar.tm-av,.tm-pick-row .avatar.tm-av{width:40px;height:40px;border-radius:12px;margin-bottom:2px}
+
+/* Empty slot: pick a tool for this pane */
+.tm-pick{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;overflow:auto}
+.tm-pick-title{font:600 var(--fs-h3) var(--font-display);color:var(--text)}
+.tm-pick-ws{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.tm-pick-ws .tm-ws{width:200px;flex:none}
+.tm-pick-row{display:grid;grid-template-columns:repeat(4,minmax(0,124px));gap:var(--s2);margin-top:4px}
+.tm-pick-row button{padding:12px 8px 10px}
+@container (max-width:600px){.tm-pick-row{grid-template-columns:repeat(2,minmax(0,124px))}}
+@container (max-height:420px){.tm-pick{gap:var(--s2)}.tm-pick-row{display:flex;flex-wrap:wrap;justify-content:center}.tm-pick-title{display:none}.tm-pick-row button{flex-direction:row;padding:6px 10px 6px 6px;gap:8px}.tm-pick-row b{font-size:12.5px}.tm-pick-row small{display:none}.tm-pick-row .avatar.tm-av{width:26px;height:26px;border-radius:8px;margin:0}}
+
+/* Empty state */
+.tm-empty{flex:1;display:grid;place-items:center;min-height:0;overflow:auto}
+.tm-empty[hidden]{display:none}
+.tm-empty-card{display:flex;flex-direction:column;align-items:center;gap:var(--s3);max-width:760px;padding:var(--s7) var(--s7) var(--s6);text-align:center}
+.tm-empty-card .eyebrow{margin-bottom:-4px}
+.tm-empty-title{font:650 var(--fs-title) var(--font-display);letter-spacing:-.02em}
+.tm-empty-sub{display:flex;align-items:center;gap:8px;font-size:var(--fs-body);color:var(--muted)}
+.tm-empty-sub .tm-ws{width:240px;flex:none}
+.tm-big{display:grid;grid-template-columns:repeat(4,150px);gap:var(--s3);margin:var(--s2) 0 var(--s1)}
+.tm-quick{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2)}
+.tm-quick .btn svg{width:16px;height:16px}
+.tm-quick .btn[hidden]{display:none}
+.tm-quick small{color:var(--faint);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-empty-note{max-width:520px;font-size:12.5px;color:var(--muted)}
+.tm-empty-keys{font-size:11.5px;color:var(--faint)}
+.tm-empty-keys kbd{margin:0 1px}
+@media (max-width:1180px){.tm-big{grid-template-columns:repeat(2,150px)}}
+
+/* Send menu */
+.tm-pop{position:absolute;z-index:30;width:320px;padding:6px;overflow:auto;border-radius:var(--radius);background:var(--glass-strong);border:1px solid var(--stroke);backdrop-filter:blur(30px) saturate(150%);box-shadow:var(--elev-3),var(--highlight)}
+.tm-pop[hidden]{display:none}
+.tm-pop-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}
+.tm-pop-head b{font-size:var(--fs-body)}
+.tm-pop-head small{font-size:11px;color:var(--faint)}
+.tm-pop-preview{margin:0 2px 4px;max-height:92px;overflow:hidden;padding:6px 8px;border-radius:var(--radius-xs);background:rgba(0,0,0,.22);font:10.5px/1.35 var(--mono);color:var(--muted);white-space:pre-wrap;word-break:break-word;mask-image:linear-gradient(transparent,#000 30%)}
+.tm-pop-sec{padding:8px 6px 3px;font-size:var(--fs-micro);font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.tm-pop-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px;border:0;border-radius:var(--radius-sm);background:none;color:var(--text);font:12.5px var(--font);text-align:left;cursor:pointer}
+.tm-pop-item:hover{background:var(--glass-hover)}
+.tm-pop-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-pop-item small{flex:none;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--faint);font-size:11px}
+.tm-pop-none{padding:5px 8px;font-size:12px;color:var(--faint)}
+.tm-pop-check{display:flex;align-items:center;gap:7px;padding:4px 8px 2px;font-size:12px;color:var(--muted);cursor:pointer}

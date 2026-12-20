@@ -1,0 +1,75 @@
+/* Home: AI command centre. Layout only; surfaces come from os.css. */
+.hm { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s4); padding-bottom: 96px; } /* clears the Ctrl+K talk pill */
+
+.hm-hero { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.25fr); gap: var(--s3) var(--s7); align-items: start; padding: var(--s3) var(--s1) 0; }
+.hm-hello h1 { font: 650 var(--fs-title)/1.15 var(--font-display); letter-spacing: -.02em; margin-top: var(--s1); }
+.hm-clock { font: 200 92px/1 var(--font-display); letter-spacing: -.045em; margin-top: var(--s3); display: flex; align-items: flex-start; gap: var(--s2);
+  font-weight: 300; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .7), 0 1px 3px rgba(0, 0, 0, .6); }
+.hm-clock small { font: 300 22px/1 var(--font-display); letter-spacing: 0; margin-top: 14px; color: var(--text); }
+
+.hm-ask { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border-radius: var(--radius-lg); }
+.hm-ask:focus-within { border-color: var(--accent-line); box-shadow: var(--elev-3), 0 0 0 3px var(--accent-soft); }
+.hm-ask-top { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-small); }
+.hm-ask-top b { font: 600 var(--fs-h3) var(--font-display); margin-left: var(--s1); }
+.hm-ask textarea { resize: none; min-height: 64px; font-size: 14px; line-height: 1.5; background: var(--glass-soft); border-radius: var(--radius-sm); padding: var(--s3); }
+.hm-hint { font-size: var(--fs-small); }
+.hm-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.hm-status .chip { background: var(--glass-strong); border: 1px solid var(--stroke-soft); backdrop-filter: blur(var(--blur)); }
+
+.hm-launch { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3); }
+.hm-tile { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--glass); border: 1px solid var(--stroke-soft); border-radius: var(--radius); box-shadow: var(--elev-1), var(--highlight); backdrop-filter: blur(var(--blur)) saturate(.96);
+  transition: transform var(--med) var(--ease), box-shadow var(--med) var(--ease), border-color var(--fast); }
+.hm-tile:hover { transform: translateY(-2px); box-shadow: var(--elev-3), var(--highlight); border-color: var(--stroke); }
+.hm-tile:active { transform: scale(.98); }
+.hm-tile.claude:hover { border-color: color-mix(in srgb, var(--claude) 55%, transparent); }
+.hm-tile.codex:hover { border-color: color-mix(in srgb, var(--codex) 55%, transparent); }
+.hm-tile.agy:hover { border-color: color-mix(in srgb, var(--agy) 55%, transparent); }
+.hm-tile.hub:hover { border-color: var(--accent-line); }
+.hm-tile .meta { display: flex; flex-direction: column; min-width: 0; }
+.hm-tile b { font-weight: 600; font-size: var(--fs-body); }
+.hm-tile small { color: var(--faint); font-size: var(--fs-small); }
+.hm-tile .avatar.user svg { width: 18px; height: 18px; }
+
+.hm-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); align-items: stretch; }
+.hm-grid > .section { grid-column: span 3; }
+.hm-grid > .hm-brain, .hm-grid > .hm-usage, .hm-grid > .hm-ws { grid-column: span 2; }
+.hm-more { padding: var(--s1) var(--s3); font-size: var(--fs-small); }
+.hm-grid .empty { padding: var(--s3); gap: var(--s1); }
+.hm-grid .empty-ico { width: 36px; height: 36px; }
+
+.hm-mem { display: flex; flex-direction: column; gap: var(--s2); }
+.hm-memory { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3); text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--glass-soft); border: 1px solid var(--stroke-soft); border-radius: var(--radius-sm); transition: background var(--fast), border-color var(--fast); }
+.hm-memory:hover { background: var(--glass-hover); border-color: var(--stroke); }
+.hm-memory b { font-weight: 600; font-size: var(--fs-body); }
+.hm-memory .chip { height: 18px; font-size: 10.5px; }
+.hm-memory p { color: var(--muted); font-size: var(--fs-small); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-memory small { font-size: var(--fs-micro); }
+
+.hm-stats { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); margin-bottom: var(--s3); }
+.hm-stats .stat { background: var(--glass-soft); padding: var(--s3); }
+.hm-stats .stat-value { font-size: 22px; }
+.hm-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s2); height: 76px; }
+.hm-bar { display: flex; flex-direction: column; align-items: center; gap: var(--s1); min-height: 0; }
+.hm-bar-stack { flex: 1; width: 100%; max-width: 22px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--radius-xs); background: var(--glass-soft); overflow: hidden; }
+.hm-bar-stack i { display: block; width: 100%; transition: height var(--slow) var(--ease); }
+.hm-bar-stack i.claude { background: var(--claude); }
+.hm-bar-stack i.codex { background: var(--codex); }
+.hm-bar-stack i.agy { background: var(--agy); }
+.hm-bar small { font-size: var(--fs-micro); color: var(--muted); }
+
+.hm-ws-ico { font: 700 13px var(--font) !important; color: rgba(0, 0, 0, .72) !important; border: 0 !important;
+  background: linear-gradient(135deg, hsl(var(--h) 75% 78%), hsl(calc(var(--h) + 40) 70% 64%)) !important; }
+.hm-ws-go { display: flex; gap: 2px; opacity: 0; transition: opacity var(--fast); }
+.hm-ws-row:hover .hm-ws-go { opacity: 1; }
+.hm-ws-go [data-tool="claude"] { color: var(--claude); }
+.hm-ws-go [data-tool="codex"] { color: var(--codex); }
+.hm-ws-go [data-tool="agy"] { color: var(--agy); }
+
+@media (max-width: 1100px) {
+  .hm-hero { grid-template-columns: 1fr; }
+  .hm-grid > .section, .hm-grid > .hm-brain, .hm-grid > .hm-usage, .hm-grid > .hm-ws { grid-column: span 3; }
+  .hm-grid > .hm-ws { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { .hm-grid > .section { grid-column: 1 / -1 !important; } .hm-clock { font-size: 64px; } }

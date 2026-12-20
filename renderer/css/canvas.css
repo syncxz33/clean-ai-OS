@@ -1,0 +1,118 @@
+/* Canvas app: infinite board of glass cards. Cards are positioned in screen pixels (no transforms) so terminals stay crisp. */
+.app.app-canvas{padding:0;overflow:hidden}
+.cv{position:absolute;inset:0;overflow:hidden;--z:1;user-select:none}
+.cv-board{position:absolute;inset:0;overflow:hidden;cursor:default;
+  background-color:rgba(10,12,18,.10);
+  background-image:radial-gradient(circle,rgba(255,255,255,.16) 1px,transparent 1.4px)}
+.cv-cards{position:absolute;inset:0}
+.cv-panning,.cv-panning *{cursor:grabbing!important}
+.cv-space .cv-board,.cv-space .cv-card,.cv-space .cv-card *{cursor:grab!important}
+.cv-dragging *{user-select:none!important}
+.cv-dragging .cv-body{pointer-events:none}
+
+/* Toolbar pill */
+.cv-bar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:100000;display:flex;width:max-content;align-items:center;gap:6px;
+  height:42px;padding:0 8px 0 16px;box-sizing:border-box;border-radius:999px;white-space:nowrap;font-size:12.5px;
+  background:var(--glass-strong);backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--stroke);
+  box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.cv-title{font-weight:600;letter-spacing:.01em}
+.cv-title i{font-style:normal;color:var(--muted);margin:0 2px}
+.cv-count{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.cv-sep{width:1px;height:20px;background:var(--stroke);margin:0 6px}
+.cv-btn{all:unset;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;cursor:pointer;
+  color:var(--text);background:rgba(255,255,255,.07);font-size:12.5px;font-weight:500;transition:background .12s}
+.cv-btn:hover{background:rgba(255,255,255,.16)}
+.cv-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cv-add{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--accent-text)}
+.cv-add:hover{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.cv-ib{width:30px;padding:0;justify-content:center;font-size:16px;line-height:1}
+.cv-bar .cv-zoom{width:120px;flex:none;accent-color:var(--accent);margin:0 2px;cursor:pointer}
+.cv-zpct{min-width:40px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-family:"Cascadia Code",monospace;font-size:11.5px}
+
+/* Add-card menu */
+.cv-addwrap{position:relative}
+.cv-menu{position:absolute;z-index:100001;width:270px;padding:8px;border-radius:14px;display:flex;flex-direction:column;gap:2px;
+  background:rgba(14,16,24,calc(var(--glass-a) + .42));backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--stroke);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.cv-menu[hidden]{display:none}
+.cv-wsl{display:flex;flex-direction:column;gap:5px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:4px 6px 8px;margin-bottom:4px;border-bottom:1px solid var(--stroke)}
+.cv-ws{all:unset;box-sizing:border-box;height:30px;padding:0 28px 0 10px;border-radius:8px;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23aab' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--text);
+  font-size:12.5px;text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--stroke)}
+.cv-ws option{background:#1b1e28;color:var(--text)}
+.cv-menu button{all:unset;display:flex;align-items:center;gap:10px;padding:8px;border-radius:9px;cursor:pointer}
+.cv-menu button:hover{background:rgba(255,255,255,.09)}
+.cv-menu button span:last-child{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cv-menu b{font-size:13px;font-weight:600}
+.cv-menu small{font-size:11.5px;color:var(--muted)}
+
+.cv-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.cv-dot.cv-claude{background:var(--claude);color:color-mix(in srgb,var(--claude) 60%,transparent)}
+.cv-dot.cv-codex{background:var(--codex);color:color-mix(in srgb,var(--codex) 55%,transparent)}
+.cv-dot.cv-agy{background:var(--agy,#4f8cff);color:color-mix(in srgb,var(--agy,#4f8cff) 55%,transparent)}
+.cv-dot.cv-shell{background:var(--ok);color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.cv-dot.cv-note{background:var(--warn);color:color-mix(in srgb,var(--warn) 55%,transparent)}
+
+/* Cards */
+.cv-card{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;
+  background:rgba(14,16,24,calc(var(--glass-a,.4) + .36));backdrop-filter:blur(26px) saturate(1.4);border:1px solid var(--stroke);
+  box-shadow:0 14px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .15s,box-shadow .15s}
+.cv-card.cv-front{border-color:var(--accent-line);box-shadow:0 18px 56px rgba(0,0,0,.42),0 0 0 1px var(--accent-soft),inset 0 1px 0 rgba(255,255,255,.09)}
+.cv-head{flex:none;height:34px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;cursor:grab;
+  border-bottom:1px solid var(--stroke);background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02));font-size:12.5px;white-space:nowrap;min-width:0}
+.cv-dragging .cv-head{cursor:grabbing}
+.cv-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:50%}
+.cv-cwd{font-family:"Cascadia Code",monospace;font-size:11px;color:var(--muted);background:rgba(255,255,255,.07);padding:2px 7px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cv-grow{flex:1}
+.cv-ic{all:unset;flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.cv-ic:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.cv-x:hover{background:rgba(255,90,90,.28);color:#fff}
+.cv-x.cv-armed{width:auto;padding:0 8px;display:flex;gap:5px;align-items:center;background:rgba(255,90,90,.38);color:#fff}
+.cv-x.cv-armed::after{content:'Close?';font-size:11.5px;font-weight:600}
+/* Zoomed-out cards get narrow: drop the folder chip, then the name and pop-out button, never the close button */
+.cv-card{container-type:inline-size}
+@container (max-width:260px){.cv-cwd{display:none}}
+@container (max-width:150px){.cv-name,.cv-ic[data-act="pop"]{display:none}.cv-head{padding:0 4px 0 8px}}
+.cv-body{position:relative;flex:1;min-height:0;overflow:hidden;background:rgba(6,8,14,.34);user-select:text}
+.cv-k-claude .cv-body,.cv-k-codex .cv-body,.cv-k-agy .cv-body,.cv-k-shell .cv-body{padding:6px 4px 4px 10px;box-sizing:border-box}
+.cv-k-note .cv-body{background:rgba(242,201,92,.05)}
+/* Same transparent xterm as the Terminal app, which may not have loaded its stylesheet yet */
+.cv-body .xterm,.cv-body .xterm-viewport,.cv-body .xterm-screen{background:transparent!important}
+.cv-body .xterm{height:100%}
+.cv-body .xterm-viewport{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.cv-body textarea{all:unset;box-sizing:border-box;width:100%;height:100%;display:block;overflow:auto;white-space:pre-wrap;
+  padding:calc(12px * var(--z)) calc(14px * var(--z));font-size:max(11px,calc(13.5px * var(--z)));line-height:1.55;color:var(--text);cursor:text}
+.cv-body textarea::placeholder{color:var(--muted)}
+.cv-grip{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;z-index:2;
+  background:linear-gradient(135deg,transparent 0 55%,rgba(255,255,255,.35) 55% 62%,transparent 62% 72%,rgba(255,255,255,.35) 72% 79%,transparent 79%)}
+.cv-card:not(:hover) .cv-grip{opacity:.45}
+
+/* Terminal not running */
+.cv-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;font-size:12.5px;color:var(--muted)}
+.cv-off b{color:var(--text);font-size:13.5px}
+.cv-off code{font-family:"Cascadia Code",monospace;font-size:11px;background:rgba(255,255,255,.07);padding:3px 8px;border-radius:6px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-off .cv-btn{margin-top:4px}
+.cv-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--accent);animation:cv-spin .8s linear infinite}
+@keyframes cv-spin{to{transform:rotate(1turn)}}
+
+.cv-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;pointer-events:none}
+.cv-empty[hidden]{display:none}
+.cv-empty b{color:var(--text);font-size:16px;font-weight:600}
+.cv-hint{position:absolute;left:14px;bottom:12px;z-index:100000;font-size:11px;color:var(--muted);padding:5px 11px;border-radius:999px;
+  background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--stroke);cursor:help}
+
+
+/* A quiet board and thin glass frames leave room for the wallpaper. */
+.cv-board{background-color:transparent;background-image:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1.4px)}
+.cv-bar{height:38px;background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(.96) brightness(.73);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cv-btn{height:27px;background:rgba(255,255,255,.045)}
+.cv-add{background:var(--accent-soft)}
+.cv-card{background:rgba(14,16,24,min(.94,calc(var(--glass-a) + .12)));backdrop-filter:blur(max(var(--blur),8px)) saturate(.96) brightness(.73);border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.cv-card.cv-front{border-color:var(--accent-line);box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.cv-head{background:rgba(255,255,255,.025)}
+.cv-body{background:rgba(6,8,14,.12)}
+.cv-k-note .cv-body{background:rgba(242,201,92,.035)}
+.cv-menu{background:var(--glass-strong)}
+.cv-dot{box-shadow:none}
+.cv-ic:focus-visible,.cv-ws:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cv .avatar.cv-av{width:20px;height:20px;border-radius:6px}
+.cv .avatar.cv-av svg{width:62%;height:62%}
+.cv-menu .avatar.cv-av{width:28px;height:28px;border-radius:8px}
