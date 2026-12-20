@@ -157,7 +157,7 @@ export default {
         ta.oninput = () => { d.text = ta.value; save(); };
         body.append(ta);
       } else if (autostart) startTerm(c, body);
-      else { // restored cards wait for a click, so opening synxmzOS never starts AIs by itself
+      else { // restored cards wait for a click, so opening the OS never starts AIs by itself
         body.innerHTML = `<div class="cv-off"><b>${esc(k.label)}</b><code>${esc(d.cwd || '')}</code><button class="cv-btn cv-retry">Start</button></div>`;
         body.querySelector('.cv-retry').onclick = () => startTerm(c, body);
       }

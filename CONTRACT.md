@@ -1,4 +1,4 @@
-# synxmzOS build contract
+# Your Personal OS build contract
 
 Electron 45, no bundler, no framework. Plain ES modules in the renderer, CommonJS in main.
 Run: `npm start` from this folder. Windows 11 only (acrylic blur shows the Wallpaper Engine desktop through the window).

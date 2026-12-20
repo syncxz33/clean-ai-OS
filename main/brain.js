@@ -10,9 +10,9 @@ const ROOT = process.env.SYNX_BRAIN_DIR || path.join(os.homedir(), '.synxmzos', 
 const DIRS = { memory: 'memory', room: 'rooms', terminal: 'terminals' };
 const EXT = { memory: '.md', room: '.md', terminal: '.log' };
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
-const README = `# synxmzOS brain
+const README = `# Your Personal OS brain
 
-Shared memory for every AI that synxmzOS runs (Claude Code, Codex, Antigravity).
+Shared memory for every AI that Your Personal OS runs (Claude Code, Codex, Antigravity).
 - memory/     one markdown file per memory. Frontmatter: title, tags, source, pinned.
 - rooms/      transcripts of AI Hub rooms, newest message last.
 - terminals/  recent output of each terminal pane (plain text).

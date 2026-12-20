@@ -96,6 +96,7 @@ Then set up two things in **Settings > Tools**:
 
 - **Projects folder**: the folder that holds your projects (default `~\Projects`). Every folder inside it appears in **Workspaces**.
 - **Your name** (optional): used in the Home greeting.
+- **OS name** (optional): rename the OS to anything you like. It shows in the title bar, the sidebar and Settings > About.
 
 ## Guide
 
@@ -173,7 +174,7 @@ Edits are off unless you tick **Allow workspace writes**.
 - **Appearance**: wallpaper (your Windows desktop, an image, or a looping video), tint, glass, blur and accent colour.
   With **Desktop**, the blur shows your real desktop wallpaper through the window, including live wallpapers.
 - **Monitor**: which screen the app opens on.
-- **Tools**: your name, projects folder, default folder and which AIs appear under **Launch**, plus what is installed.
+- **Tools**: the OS name, your name, projects folder, default folder and which AIs appear under **Launch**, plus what is installed.
 - **Accounts**: sign in to each AI.
 
 ## Keyboard shortcuts

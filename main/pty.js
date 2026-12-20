@@ -133,7 +133,7 @@ function register({ ipcMain, app, send, getWindow }) {
     try {
       const logId = `${info.tool}-${Date.now().toString(36)}-${info.id}`;
       const log = { file: brain.fileFor('terminal', logId), raw: '', text: '', timer: null,
-        head: `# ${NAMES[info.tool]} terminal\n# folder: ${info.cwd}\n# started: ${new Date(info.startedAt).toISOString()}\n# Plain-text mirror of the session (last ~200 KB), written by synxmzOS.\n\n` };
+        head: `# ${NAMES[info.tool]} terminal\n# folder: ${info.cwd}\n# started: ${new Date(info.startedAt).toISOString()}\n# Plain-text mirror of the session (last ~200 KB), written by Your Personal OS.\n\n` };
       info.logId = logId;
       pruneLogs(path.dirname(log.file), LOG_KEEP - 1);
       return log;

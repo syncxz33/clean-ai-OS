@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: synx-wallpaper:; media-src 'self' synx-wallpaper:; script-src 'self'" />
-  <title>synxmzOS</title>
+  <title>Your Personal OS</title>
   <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
   <link rel="stylesheet" href="css/os.css" />
   <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
@@ -12,7 +12,7 @@
 <body>
   <div id="wallpaper" aria-hidden="true"></div>
   <div id="titlebar">
-    <div class="brand"><span class="logo"></span><span>synxmzOS</span></div>
+    <div class="brand"><span class="logo"></span><span data-osname>Your Personal OS</span></div>
     <div class="crumb" id="crumb"></div>
     <div class="drag"></div>
     <div id="title-tools"></div>
@@ -24,7 +24,7 @@
     </div>
   </div>
   <div id="layout">
-    <nav id="sidebar" aria-label="synxmzOS"></nav>
+    <nav id="sidebar" aria-label="Apps"></nav>
     <div id="stage">
       <main id="main"></main>
       <form id="talk" autocomplete="off">

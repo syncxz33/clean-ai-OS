@@ -1,4 +1,4 @@
-// synxmzOS shell: app registry, sidebar, routing, appearance, talk pill, and the ctx API every app receives (see CONTRACT.md).
+// Shell: app registry, sidebar, routing, appearance, talk pill, and the ctx API every app receives (see CONTRACT.md).
 import { initWallpaper } from './lib/wallpaper.js';
 
 const APP_IDS = ['home', 'hub', 'terminal', 'canvas', 'workflows', 'brain', 'agents', 'usage', 'workspaces', 'settings'];
@@ -46,7 +46,7 @@ export const ICONS = {
   note: svg('<path d="M5 4.5h10l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13.5h8M8 17h5"/>'),
 };
 
-// The AIs of synxmzOS (CONTRACT v2). `avatar(tool)` renders the shared .avatar chip from DESIGN.md.
+// The AIs of the OS (CONTRACT v2). `avatar(tool)` renders the shared .avatar chip from DESIGN.md.
 export const AI_TOOLS = {
   claude: { name: 'Claude', long: 'Claude Code' },
   codex: { name: 'Codex', long: 'Codex' },
@@ -405,7 +405,14 @@ async function boot() {
 
   on('appearance', applyAppearance); // live preview from Settings, not saved
   on('sessions', (list) => { sessions = Array.isArray(list) ? list : []; renderSessions(); });
+  const applyOsName = (name) => {
+    const n = String(name || '').trim() || 'Your Personal OS';
+    document.querySelector('[data-osname]').textContent = n;
+    document.title = n;
+  };
+  ctx.settings.get('profile.osName', '').then(applyOsName).catch(() => {});
   on('settings', ({ key, value }) => {
+    if (key === 'profile.osName') applyOsName(value);
     if (key === 'appearance') applyAppearance(value);
     if (key === 'workspaces.extra' || key === 'workspaces.root') refreshWorkspaces();
     if (key === 'tools.quick') { quickTools = value || []; renderSidebar(); }

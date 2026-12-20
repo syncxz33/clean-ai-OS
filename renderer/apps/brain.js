@@ -133,7 +133,7 @@ export default {
             <div class="seg" data-mode><button data-m="read" class="${mode === 'read' ? 'on' : ''}">Read</button><button data-m="write" class="${mode === 'write' ? 'on' : ''}">Edit</button></div>` : ''}
         </div>
         ${isMem && mode === 'write' ? `<input class="br-tags" data-tags value="${esc(e.tags.join(', '))}" placeholder="tags, separated by commas" />
-          <textarea class="br-ta" data-body placeholder="Write in markdown. Every AI in synxmzOS can read this.">${esc(e.body)}</textarea>
+          <textarea class="br-ta" data-body placeholder="Write in markdown. Every AI in the OS can read this.">${esc(e.body)}</textarea>
           <div class="br-save" data-saved>Saved</div>`
           : `${e.tags.length ? `<div class="br-rg br-dtags">${e.tags.map((t) => `<button class="chip accent" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}${body}`}
         <div class="br-actions">

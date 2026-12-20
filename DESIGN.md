@@ -1,4 +1,4 @@
-# synxmzOS design system
+# Your Personal OS design system
 
 Glass over a live wallpaper, the way visionOS / Liquid Glass and Raycast do it: content floats on tinted frosted panes,
 depth comes from **shadow + blur + a specular top rim**, not from heavier borders. Chrome (sidebar, titlebar) recedes;

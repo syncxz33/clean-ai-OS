@@ -90,7 +90,7 @@ function buildPrompt(room, p, { brainRoot, brainContext }) {
     lines.unshift(piece);
   }
   return [
-    `You are ${p.name}, ${TOOLS[p.tool]}${p.agent ? ` running the "${p.agent}" agent` : ''}, in a synxmzOS Hub room called "${room.title}".`,
+    `You are ${p.name}, ${TOOLS[p.tool]}${p.agent ? ` running the "${p.agent}" agent` : ''}, in a Hub room of Your Personal OS called "${room.title}".`,
     p.role ? `Your role here: ${p.role}` : '',
     `Also in the room: the human user${others.length ? `, ${others.join(', ')}` : ''}.`,
     `Workspace folder: ${room.cwd}. ${room.allowWrites ? 'You may edit files in this folder when the task needs it.' : 'This room is read-only: do not change any files.'}`,

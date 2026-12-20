@@ -1,4 +1,4 @@
-// synxmzOS main process: one frameless acrylic window; every file in main/ registers its own IPC handlers.
+// Main process: one frameless acrylic window; every file in main/ registers its own IPC handlers.
 const { app, BrowserWindow, ipcMain, screen, protocol } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -37,7 +37,7 @@ function createWindow() {
     frame: false,
     backgroundColor: '#00000000',
     backgroundMaterial: 'acrylic', // Windows 11 blur of whatever is behind: the Wallpaper Engine desktop
-    title: 'synxmzOS',
+    title: 'Your Personal OS',
     icon: path.join(__dirname, 'renderer', 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -90,7 +90,7 @@ app.whenReady().then(() => {
       const module = require(path.join(__dirname, 'main', f));
       if (typeof module.register === 'function') module.register(ctx);
     } catch (e) {
-      console.error(`[synxmzOS] failed to load main/${f}:`, e);
+      console.error(`[os] failed to load main/${f}:`, e);
     }
   }
   createWindow();

@@ -184,7 +184,7 @@ const RENDER = {
   },
 
   monitor(body, ctx) {
-    body.innerHTML = `${head('Monitor', 'Pick the screen synxmzOS lives on. It opens there next time too.')}<section class="card st-group"><div class="st-mons" data-mons><div class="empty">Looking for displays…</div></div></section>`;
+    body.innerHTML = `${head('Monitor', 'Pick the screen the OS lives on. It opens there next time too.')}<section class="card st-group"><div class="st-mons" data-mons><div class="empty">Looking for displays…</div></div></section>`;
     const load = async () => {
       let list;
       try { list = await window.os.invoke('win:displays'); } catch { body.querySelector('[data-mons]').innerHTML = '<div class="empty">Display list is not available</div>'; return; }
@@ -196,7 +196,7 @@ const RENDER = {
           <div class="st-mon-info">
             <b>${esc(d.label || `Monitor ${d.index}`)}</b>
             <span class="faint tnum">${d.width} × ${d.height}</span>
-            <div class="row">${d.primary ? '<span class="chip">Primary</span>' : ''}${d.current ? '<span class="chip ok"><span class="dot ok"></span>synxmzOS is here</span>' : ''}${saved === d.id ? '<span class="chip accent">Saved</span>' : ''}</div>
+            <div class="row">${d.primary ? '<span class="chip">Primary</span>' : ''}${d.current ? '<span class="chip ok"><span class="dot ok"></span>Open here</span>' : ''}${saved === d.id ? '<span class="chip accent">Saved</span>' : ''}</div>
           </div>
           <button class="btn ${d.current ? '' : 'primary'}" data-move="${d.id}" ${d.current ? 'disabled' : ''}>${d.current ? 'Current' : 'Move here'}</button>
         </div>`).join('');
@@ -205,7 +205,7 @@ const RENDER = {
         try {
           if (!(await window.os.invoke('win:moveTo', id))) throw new Error('not found');
           await ctx.settings.set('display', id);
-          ctx.toast('Moved. synxmzOS will open on this monitor from now on', 'ok');
+          ctx.toast('Moved. The OS will open on this monitor from now on', 'ok');
         } catch { ctx.toast('Could not move to that monitor', 'error'); }
         setTimeout(load, 500);
       }));
@@ -217,6 +217,10 @@ const RENDER = {
     body.innerHTML = `
       ${head('Tools', 'Which AI tools you use, where they start, and whether they are installed.')}
       <section class="card st-group">
+        <div class="st-row">
+          <div class="st-label"><b>OS name</b><span>Shown in the title bar and sidebar</span></div>
+          <div class="st-ctl"><input class="input" data-osname-in maxlength="32" placeholder="Your Personal OS"></div>
+        </div>
         <div class="st-row">
           <div class="st-label"><b>Your name</b><span>Used in the Home greeting</span></div>
           <div class="st-ctl"><input class="input" data-name maxlength="40" placeholder="Optional"></div>
@@ -245,6 +249,9 @@ const RENDER = {
         ctx.settings.get('tools.defaultWorkspace', null).catch(() => null),
         ctx.settings.get('tools.quick', null).catch(() => null),
       ]);
+      const osIn = body.querySelector('[data-osname-in]');
+      osIn.value = (await ctx.settings.get('profile.osName', '').catch(() => '')) || '';
+      osIn.onchange = () => ctx.settings.set('profile.osName', osIn.value.trim());
       const nameIn = body.querySelector('[data-name]');
       nameIn.value = (await ctx.settings.get('profile.name', '').catch(() => '')) || '';
       nameIn.onchange = () => ctx.settings.set('profile.name', nameIn.value.trim());
@@ -286,7 +293,7 @@ const RENDER = {
 
   accounts(body, ctx) {
     body.innerHTML = `
-      ${head('Accounts', 'Each AI tool signs in with its own subscription. synxmzOS never asks for, stores or reads API keys or tokens.')}
+      ${head('Accounts', 'Each AI tool signs in with its own subscription. The OS never asks for, stores or reads API keys or tokens.')}
       <div class="st-accts">
         <section class="card st-acct">
           <div class="st-acct-head"><span class="st-acct-ico claude">${ICONS.claude}</span><div><b>Claude Code</b><span class="faint">Claude Pro or Max subscription</span></div></div>
@@ -321,7 +328,7 @@ const RENDER = {
       </div>
       <section class="card st-group st-privacy">
         <div class="row">${ICONS.key}<b>Your credentials stay with each CLI</b></div>
-        <p class="muted">Claude Code, Codex and Antigravity keep their own sign-in in your user folder. synxmzOS only starts them in a terminal and reads local usage logs to draw charts. Nothing is sent anywhere.</p>
+        <p class="muted">Claude Code, Codex and Antigravity keep their own sign-in in your user folder. The OS only starts them in a terminal and reads local usage logs to draw charts. Nothing is sent anywhere.</p>
       </section>`;
     body.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => {
       const t = b.dataset.open;
@@ -332,16 +339,17 @@ const RENDER = {
 
   about(body, ctx) {
     body.innerHTML = `
-      ${head('About', 'synxmzOS: an AI-only OS where Claude Code, Codex and Antigravity work and talk together.')}
+      ${head('About', 'An AI-only OS where Claude Code, Codex and Antigravity work and talk together.')}
       <section class="card st-about">
         <span class="st-about-logo">${logo(64)}</span>
-        <div><h2>synxmzOS</h2><p class="muted" data-ver>Version —</p></div>
+        <div><h2 data-about-name>Your Personal OS</h2><p class="muted" data-ver>Version —</p></div>
         <span class="spacer"></span>
         <button class="btn" data-dev>Developer tools <kbd>F12</kbd></button>
       </section>
       <section class="card st-group">
         <table class="table st-kv"><tbody data-info><tr><td class="faint">Loading…</td></tr></tbody></table>
       </section>`;
+    ctx.settings.get('profile.osName', '').then((n) => { if (n) body.querySelector('[data-about-name]').textContent = n; }).catch(() => {});
     body.querySelector('[data-dev]').onclick = () => window.os.invoke('win:devtools');
     window.os.invoke('system:info').then((i) => {
       body.querySelector('[data-ver]').textContent = `Version ${i.app} · ${i.os} ${i.arch}`;

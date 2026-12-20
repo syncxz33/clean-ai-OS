@@ -1,7 +1,7 @@
 {
   "name": "synxmzos",
   "version": "1.0.0",
-  "description": "synxmzOS - personal OS for Claude Code, Codex and agents",
+  "description": "Your Personal OS: an AI-only desktop OS for Claude Code, Codex and Antigravity",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

@@ -1,4 +1,4 @@
-/* synxmzOS design system. Light smoke glass keeps the configured wallpaper visible through the shell.
+/* Design system. Light smoke glass keeps the configured wallpaper visible through the shell.
    Settings drives --tint, --glass-a, --blur and --accent (applied on :root by shell.js). */
 
 :root {
