@@ -73,8 +73,8 @@ You don't need all three. The app shows which ones it finds in **Settings > Tool
 ## Install
 
 ```powershell
-git clone https://github.com/syncxz33/Your-Personal-OS.git
-cd Your-Personal-OS
+git clone https://github.com/syncxz33/clean-ai-OS.git
+cd clean-ai-OS
 npm install
 npm start
 ```
